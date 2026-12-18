@@ -1,0 +1,90 @@
+/* Pinthai site: shared fixes and the responsive layer over the design's inline styles. */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+img { max-width: 100%; }
+button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #876426; outline-offset: 2px; }
+.pt-card { transition: border-color 150ms, transform 200ms cubic-bezier(0.23,1,0.32,1); }
+@media (hover: hover) and (pointer: fine) { .pt-card:hover { border-color: #CDBFAE !important; transform: translateY(-2px); } }
+details summary { cursor: pointer; }
+.pt-sv [aria-label="Stone"] button { position: relative; }
+details summary::-webkit-details-marker { display: none; }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1100px) {
+  [style*="grid-template-columns: repeat(9,"] { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  [style*="grid-template-columns: repeat(4,"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ---------- phone and small tablet ---------- */
+@media (max-width: 820px) {
+  body { overflow-x: hidden; }
+  [style*="padding: 0 32px"] { padding-left: 20px !important; padding-right: 20px !important; }
+  [style*="32px 72px"], [style*="padding: 72px 32px"], [style*="padding: 56px 32px"] { padding-left: 20px !important; padding-right: 20px !important; }
+
+  /* header: logo + WhatsApp on top, links underneath */
+  header[style] { flex-wrap: wrap; height: auto !important; padding-top: 12px !important; padding-bottom: 10px !important; gap: 8px 16px !important; }
+  header[style] > a:first-child img { width: 110px !important; }
+  header[style] > nav { order: 3; flex: 1 1 100% !important; }
+  header[style] > nav ul { gap: 22px !important; overflow-x: auto; }
+  header[style] > a:last-child { margin-left: auto; min-height: 40px !important; padding: 0 16px !important; font-size: 14px; }
+
+  /* type scale */
+  h1[style] { font-size: 40px !important; line-height: 1.08 !important; }
+  h2[style*="font-size: 48px"], h2[style*="font-size: 44px"] { font-size: 34px !important; }
+  h2[style*="font-size: 36px"], h2[style*="font-size: 34px"] { font-size: 30px !important; }
+  p[style*="font-size: 18px"] { font-size: 16px !important; }
+
+  /* any 12-column layout stacks */
+  [style*="grid-template-columns: repeat(12,"] { grid-template-columns: minmax(0, 1fr) !important; }
+  [style*="grid-template-columns: repeat(12,"] > * { grid-column: 1 / -1 !important; }
+  [style*="grid-template-columns: repeat(9,"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  [style*="grid-template-columns: repeat(5,"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  [style*="grid-template-columns: repeat(3,"] { grid-template-columns: minmax(0, 1fr) !important; }
+  [style*="grid-template-columns: repeat(4,"] { grid-template-columns: minmax(0, 1fr) !important; }
+  [style*="grid-template-columns: 1fr 1fr"], [style*="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)"],
+  [style*="grid-template-columns: minmax(0, 1.1fr)"], [style*="grid-template-columns: minmax(0, 1.2fr)"],
+  [style*="grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr)"], [style*="grid-template-columns: minmax(0, 5fr)"],
+  [style*="grid-template-columns: minmax(0, 6fr)"], [style*="grid-template-columns: minmax(0, 7fr)"] { grid-template-columns: minmax(0, 1fr) !important; }
+
+  /* home hero color picker: two rows of seven, no band */
+  [data-hero] { width: auto !important; margin-top: 40px !important; }
+  [data-hero] > div[style*="repeat(14,"] { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; height: auto !important; row-gap: 10px; }
+  [data-hero] > div[style*="repeat(14,"] img { width: 38px !important; }
+  [data-hero] > div[aria-hidden="true"] { display: none; }
+
+  /* two-column page layouts stack */
+  [style*="grid-template-columns: 5fr 7fr"], [style*="grid-template-columns: 7fr 5fr"], [style*="grid-template-columns: 1fr 1fr"],
+  [style*="grid-template-columns: repeat(2,"] { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
+  [style*="grid-template-columns: 1fr 1fr; padding: 4px"] { grid-template-columns: 1fr 1fr !important; gap: 0 !important; }
+  [data-request] { padding: 20px !important; }
+  [data-request] [style*="grid-column: span 2"] { grid-column: auto !important; }
+  [data-request] [style*="grid-template-columns: 1fr 1fr; gap: 18px"] { gap: 16px !important; }
+  [style*="columns: 4"] { columns: 2 !important; }
+  [style*="grid-template-columns: repeat(4,"] > [style*="border-left"] { border-left: 0 !important; padding-left: 0 !important; }
+  [aria-hidden="true"] > img[alt=""] { max-width: 36px; height: auto; }
+
+  /* Nishi photos stay three across */
+  ul[style*="grid-template-columns: repeat(3,"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+
+  /* visit block columns */
+  .pt-visit [style*="border-right: 1px solid #EEE7DE"] { border-right: 0 !important; padding: 0 0 20px !important; margin-bottom: 20px !important; border-bottom: 1px solid #EEE7DE !important; }
+  .pt-visit [style*="grid-template-columns: repeat(4,"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .pt-visit [style*="height: 500px"] { height: 380px !important; }
+  .pt-visit h2[style] { font-size: 34px !important; }
+
+  /* set viewer */
+  .pt-sv [style*="height: 380px"] { height: 320px !important; }
+
+  /* footer */
+  footer [style*="grid-column: span"] { grid-column: 1 / -1 !important; }
+  footer nav[style*="grid-column: span"] { grid-column: span 1 !important; }
+  footer [style*="grid-template-columns: repeat(12,"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  footer [style*="grid-template-columns: repeat(12,"] > div:first-child, footer [style*="grid-template-columns: repeat(12,"] > p { grid-column: 1 / -1 !important; }
+}
+
+@media (max-width: 480px) {
+  h1[style] { font-size: 34px !important; }
+  section[style*="padding: 64px 32px 72px"] img[width="340"] { width: 240px !important; }
+  .pt-visit [style*="grid-template-columns: repeat(4,"] { grid-template-columns: minmax(0, 1fr) !important; }
+}
